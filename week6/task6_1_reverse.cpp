@@ -1,0 +1,25 @@
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <vector>
+
+int main(){
+    std::ifstream infile;
+    infile.open ("input.txt");
+
+    std::vector <int> v;
+    if(!infile.is_open()){
+        std::cout << "error opening file"<< std::endl;
+        return EXIT_FAILURE;
+    }
+    int tmp;
+    while(infile >> tmp){
+        v.push_back(tmp);
+
+    }
+    infile.close();
+    for( int i=v.size()-1; i>=0; i=i-1){
+        // we must sstart from i to 0
+        std::cout<<v[i]<<std::endl;
+    }
+}
